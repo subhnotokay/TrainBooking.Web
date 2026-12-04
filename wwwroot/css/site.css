@@ -1,0 +1,406 @@
+@import url('https://fonts.googleapis.com/css2?family=Playfair+Display:ital,wght@0,400..900;1,400..900&family=Lora:ital,wght@0,400..700;1,400..700&display=swap');
+
+/* --- THEME: Oil Painted Masterpiece --- */
+:root {
+    /* Rich, pigment-heavy colors inspired by the landscape painting */
+    --primary-teal: #C86B4A;      /* Burnt Sienna / Autumn Trees */
+    --secondary-teal: #4A7C59;    /* Sap Green / Lush Grass */
+    --bg-light: #FDFBF7;          /* Canvas White */
+    --bg-beige: #F4EBE1;          /* Warm Parchment / Varnish */
+    --text-dark: #2B1D14;         /* Dark Umber / Brush Strokes */
+    --text-muted: #6B584A;        /* Muted Earth */
+    --white: #FFFFFF;
+    --sky-blue: #688EA8;          /* Painted Sky */
+}
+
+body {
+    background-color: var(--bg-light);
+    /* Classic serif fonts for an old-world, artistic feel */
+    font-family: 'Lora', serif; 
+    color: var(--text-dark);
+    /* Subtle vignette effect mimicking a stretched canvas */
+    background-image: radial-gradient(circle at center, transparent 40%, rgba(200, 107, 74, 0.05) 100%);
+}
+
+h1, h2, h3, h4, h5, h6, .brand-logo {
+    font-family: 'Playfair Display', serif;
+    font-weight: 700;
+    color: var(--text-dark);
+}
+
+/* Typography & Utilities */
+.text-teal { color: var(--primary-teal) !important; } 
+.btn-teal {
+    /* Rich blended gradient like wet oil paint */
+    background: linear-gradient(135deg, #D97C5B 0%, #C86B4A 100%);
+    color: var(--white);
+    border: 1px solid #A65335;
+    border-radius: 6px !important; /* Soft, traditional edge */
+    font-family: 'Lora', serif;
+    font-weight: 600;
+    transition: all 0.3s ease;
+    /* Soft, warm shadow */
+    box-shadow: 0 4px 15px rgba(200, 107, 74, 0.3);
+    text-shadow: 1px 1px 2px rgba(0,0,0,0.2);
+}
+.btn-teal:hover {
+    background: linear-gradient(135deg, #C86B4A 0%, #A65335 100%);
+    color: var(--white);
+    transform: translateY(-2px);
+    box-shadow: 0 6px 20px rgba(200, 107, 74, 0.4);
+}
+.btn-outline-teal {
+    border: 2px solid var(--secondary-teal);
+    color: var(--secondary-teal);
+    border-radius: 6px !important;
+    font-family: 'Lora', serif;
+    font-weight: 600;
+}
+.btn-outline-teal:hover {
+    background-color: var(--secondary-teal);
+    color: var(--white);
+}
+
+/* Navbar */
+.custom-navbar {
+    padding: 15px 0;
+    /* Parchment background with a subtle shadow */
+    background-color: var(--bg-beige);
+    box-shadow: 0 4px 15px rgba(43, 29, 20, 0.08);
+    border-bottom: 2px solid rgba(43, 29, 20, 0.1);
+}
+.brand-logo {
+    font-size: 2rem;
+    font-weight: 900;
+    color: var(--secondary-teal); /* Deep painted green */
+    text-decoration: none;
+}
+.navbar-nav .nav-link {
+    font-family: 'Lora', serif;
+    font-weight: 600;
+    margin: 0 10px;
+    color: var(--text-dark);
+    position: relative;
+    transition: color 0.2s;
+}
+.navbar-nav .nav-link:hover {
+    color: var(--primary-teal);
+}
+.navbar-nav .nav-link.active {
+    color: var(--primary-teal);
+}
+.navbar-nav .nav-link.active::after {
+    content: '';
+    position: absolute;
+    bottom: -5px;
+    left: 10%;
+    width: 80%;
+    height: 2px;
+    background-color: var(--primary-teal);
+}
+
+/* Hero Section */
+.hero-section {
+    height: 380px;
+    /* Layered gradients to mimic the oil painting landscape */
+    background: 
+        linear-gradient(to bottom, 
+            rgba(104, 142, 168, 0.8) 0%,   /* Sky */
+            rgba(244, 235, 225, 0.6) 40%,  /* Clouds */
+            rgba(74, 124, 89, 0.8) 75%,    /* Grass */
+            rgba(200, 107, 74, 0.9) 100%   /* Autumn river bank */
+        ),
+        url('https://www.transparenttextures.com/patterns/watercolor.png'), /* Canvas texture */
+        #688EA8; /* Fallback */
+    position: relative;
+    display: flex;
+    align-items: center;
+    overflow: hidden;
+    border-bottom: 4px solid var(--bg-beige);
+}
+.hero-overlay {
+    position: absolute;
+    top: 0; left: 0; right: 0; bottom: 0;
+    background: rgba(43, 29, 20, 0.1); /* Slight darkening for contrast */
+}
+.hero-content {
+    position: relative;
+    z-index: 2;
+}
+.hero-title {
+    color: var(--white) !important;
+    text-shadow: 2px 2px 4px rgba(43, 29, 20, 0.6); /* Painted shadow */
+}
+
+/* Search Box */
+.search-container {
+    position: relative;
+    z-index: 10;
+    margin-top: -70px;
+}
+.search-box {
+    border: 2px solid rgba(200, 107, 74, 0.3); /* Soft paint stroke border */
+    background-color: var(--bg-beige); /* Parchment */
+    border-radius: 12px !important;
+    /* Soft, blended shadow */
+    box-shadow: 0 15px 35px rgba(43, 29, 20, 0.15) !important;
+}
+.search-box .form-control {
+    color: var(--text-dark) !important;
+    background: transparent;
+}
+.station-input:focus {
+    outline: none;
+    box-shadow: none;
+}
+.swap-btn {
+    width: 45px;
+    height: 45px;
+    color: var(--white);
+    background-color: var(--secondary-teal); /* Painted green */
+    border: 2px solid var(--bg-light);
+    transition: transform 0.3s ease;
+}
+.swap-btn:hover {
+    transform: rotate(180deg) scale(1.1);
+    background-color: var(--primary-teal);
+}
+
+/* Autocomplete Dropdown */
+.autocomplete-list {
+    position: absolute;
+    top: 100%;
+    left: 0;
+    right: 0;
+    background: var(--bg-beige);
+    border: 1px solid rgba(200, 107, 74, 0.4);
+    border-radius: 0 0 8px 8px;
+    z-index: 100;
+    max-height: 200px;
+    overflow-y: auto;
+    display: none;
+    box-shadow: 0 10px 20px rgba(43, 29, 20, 0.1);
+}
+.autocomplete-item {
+    padding: 12px;
+    cursor: pointer;
+    font-size: 1rem;
+    border-bottom: 1px solid rgba(43, 29, 20, 0.05);
+}
+.autocomplete-item:hover {
+    background-color: rgba(74, 124, 89, 0.1);
+    color: var(--secondary-teal);
+}
+
+/* Offers Section */
+.offer-card {
+    background-color: var(--bg-beige);
+    /* Simulating a framed painting */
+    border: 1px solid rgba(200, 107, 74, 0.2);
+    box-shadow: inset 0 0 0 4px var(--bg-light), 0 8px 20px rgba(43, 29, 20, 0.08);
+    border-radius: 8px;
+    transition: all 0.3s ease;
+}
+.offer-card:hover {
+    transform: translateY(-5px);
+    box-shadow: inset 0 0 0 4px var(--bg-light), 0 12px 25px rgba(43, 29, 20, 0.15);
+}
+.offer-badge {
+    background-color: var(--secondary-teal); /* Green pigment */
+    color: var(--white);
+    font-family: 'Lora', serif;
+}
+.code-badge {
+    background-color: var(--white);
+    padding: 5px 12px;
+    font-size: 0.8rem;
+    font-weight: bold;
+    color: var(--primary-teal);
+    border: 1px dashed var(--primary-teal);
+}
+
+/* Quick Links */
+.quick-link-card {
+    background-color: var(--bg-beige);
+    border: 1px solid rgba(43, 29, 20, 0.1);
+    border-radius: 8px;
+    cursor: pointer;
+    transition: all 0.3s ease;
+}
+.quick-link-card:hover {
+    background-color: var(--bg-light);
+    border-color: var(--primary-teal);
+    transform: translateY(-3px);
+    box-shadow: 0 8px 15px rgba(200, 107, 74, 0.15);
+}
+.quick-link-card:hover i {
+    color: var(--primary-teal) !important;
+}
+
+/* Footer */
+.custom-footer {
+    background-color: var(--bg-beige);
+    border-top: 2px solid rgba(43, 29, 20, 0.1);
+}
+.footer-links a {
+    color: var(--text-muted);
+    text-decoration: none;
+    line-height: 2;
+    transition: color 0.2s;
+}
+.footer-links a:hover {
+    color: var(--primary-teal);
+}
+.social-icons a {
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    width: 40px;
+    height: 40px;
+    background-color: var(--bg-light);
+    color: var(--secondary-teal);
+    border-radius: 50%;
+    margin-right: 10px;
+    text-decoration: none;
+    transition: all 0.3s;
+    border: 1px solid rgba(43, 29, 20, 0.1);
+}
+.social-icons a:hover {
+    background-color: var(--primary-teal);
+    color: var(--white);
+    transform: translateY(-3px);
+}
+
+/* Modal */
+.custom-modal {
+    border-radius: 12px;
+    border: 2px solid var(--bg-beige);
+    background-color: var(--bg-light);
+    box-shadow: 0 20px 50px rgba(43, 29, 20, 0.2);
+}
+.custom-input-group .input-group-text {
+    background-color: var(--bg-beige);
+    border: 1px solid rgba(43, 29, 20, 0.2);
+    border-right: none;
+}
+.custom-input-group .form-control {
+    border: 1px solid rgba(43, 29, 20, 0.2);
+    border-left: none;
+}
+
+/* --- Custom Date Picker Styles (Oil Painted Parchment) --- */
+.custom-calendar {
+    position: absolute;
+    top: 100%;
+    left: 0;
+    width: 320px;
+    background: var(--bg-beige);
+    border-radius: 8px;
+    border: 2px solid rgba(200, 107, 74, 0.4);
+    z-index: 1000;
+    display: none;
+    overflow: hidden;
+    margin-top: 8px;
+    box-shadow: 0 15px 30px rgba(43, 29, 20, 0.2);
+}
+
+.calendar-banner {
+    background-color: var(--secondary-teal); /* Deep green banner */
+    color: var(--white);
+    padding: 12px 15px;
+    font-weight: 600;
+    font-size: 0.9rem;
+    font-family: 'Lora', serif;
+    text-align: center;
+}
+
+.calendar-days-header {
+    display: grid;
+    grid-template-columns: repeat(7, 1fr);
+    text-align: center;
+    font-size: 0.8rem;
+    color: var(--text-dark);
+    font-weight: 700;
+    padding-top: 10px;
+}
+
+.calendar-grid {
+    display: grid;
+    grid-template-columns: repeat(7, 1fr);
+    gap: 2px;
+    padding: 10px;
+}
+
+.calendar-day {
+    height: 40px;
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    justify-content: center;
+    border-radius: 50%;
+    font-size: 0.95rem;
+    font-weight: 600;
+    cursor: pointer;
+    position: relative;
+    transition: all 0.2s;
+    color: var(--text-dark);
+    font-family: 'Lora', serif;
+}
+
+.calendar-day:hover:not(.disabled) {
+    background-color: rgba(200, 107, 74, 0.1);
+    color: var(--primary-teal);
+}
+
+.calendar-day.disabled {
+    color: #B0A89F;
+    cursor: not-allowed;
+}
+
+.calendar-day.selected {
+    background-color: var(--primary-teal);
+    color: var(--white);
+    font-weight: bold;
+    box-shadow: 0 3px 8px rgba(200, 107, 74, 0.4);
+}
+
+.calendar-day.today {
+    border: 2px solid var(--secondary-teal);
+    color: var(--secondary-teal);
+    font-weight: bold;
+}
+
+.calendar-day .dot {
+    width: 5px;
+    height: 5px;
+    background-color: var(--secondary-teal);
+    border-radius: 50%;
+    position: absolute;
+    bottom: 3px;
+}
+
+.calendar-day .holiday-icon {
+    position: absolute;
+    top: -6px;
+    font-size: 0.7rem;
+}
+.calendar-day .calendar-holiday-label {
+    position: absolute;
+    bottom: -14px;
+    font-size: 0.55rem;
+    color: var(--text-muted);
+    white-space: nowrap;
+    z-index: 2;
+}
+
+/* Responsive adjustments */
+@media (max-width: 768px) {
+    .border-end {
+        border-right: none !important;
+        border-bottom: 1px solid rgba(43, 29, 20, 0.1) !important;
+        padding-bottom: 15px;
+        margin-bottom: 15px;
+    }
+    .search-container { margin-top: -40px; }
+    .hero-section { height: 250px; }
+}

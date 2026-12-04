@@ -1,0 +1,55 @@
+@model BusBooking.Web.ViewModels.SearchViewModel
+
+<div class="container mt-5 pt-5">
+    <div class="d-flex justify-content-between align-items-center mb-4">
+        <div>
+            <h3 class="fw-bold">Trains from @Model.From to @Model.To</h3>
+            <p class="text-muted">Date: @Model.Date.ToString("dd MMM yyyy")</p>
+        </div>
+        <a href="/" class="btn btn-outline-teal rounded-pill px-4">Modify Search</a>
+    </div>
+
+    @if(Model.AvailableSchedules.Count == 0)
+    {
+        <div class="alert alert-warning mt-4 shadow-sm border-0 rounded-4 p-4 text-center">
+            <i class="fa-solid fa-train-tram fs-1 text-muted mb-3"></i>
+            <h5>No trains found for this route.</h5>
+            <p class="mb-0">Try searching for a different date or station.</p>
+        </div>
+    }
+    else
+    {
+        @foreach(var schedule in Model.AvailableSchedules)
+        {
+            <div class="card shadow-sm border-0 p-4 mt-3" style="border-radius: 12px;">
+                <div class="d-flex justify-content-between align-items-center flex-wrap">
+                    <div class="mb-3 mb-md-0" style="min-width: 200px;">
+                        <h5 class="fw-bold text-teal mb-1">@schedule.Train.TrainName</h5>
+                        <p class="text-muted mb-0 small"><i class="fa-solid fa-hashtag"></i> @schedule.Train.TrainNumber</p>
+                        <p class="text-muted mb-0 small mt-1">Runs: @schedule.RunningDays</p>
+                    </div>
+                    
+                    <div class="text-center mb-3 mb-md-0">
+                        <h4 class="mb-1">@schedule.DepartureTime.ToString(@"hh\:mm")</h4>
+                        <p class="text-muted small mb-0 fw-bold">@schedule.SourceStation.StationCode</p>
+                    </div>
+                    
+                    <div class="text-muted text-center mb-3 mb-md-0">
+                        <span class="small">---------</span>
+                        <p class="small mb-0 mt-1"><i class="fa-solid fa-clock"></i> @((schedule.ArrivalTime - schedule.DepartureTime).ToString(@"hh\:mm")) hrs</p>
+                    </div>
+                    
+                    <div class="text-center mb-3 mb-md-0">
+                        <h4 class="mb-1">@schedule.ArrivalTime.ToString(@"hh\:mm")</h4>
+                        <p class="text-muted small mb-0 fw-bold">@schedule.DestinationStation.StationCode</p>
+                    </div>
+                    
+                    <div class="text-end">
+                        <h4 class="fw-bold mb-2">₹@schedule.BaseFare</h4>
+                        <button class="btn btn-teal px-4 rounded-pill">Book Now</button>
+                    </div>
+                </div>
+            </div>
+        }
+    }
+</div>

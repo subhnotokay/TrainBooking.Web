@@ -1,0 +1,22 @@
+/* /Views/Shared/_Layout.cshtml.rz.scp.css */
+/* Scoped layout styles - palette aligned */
+a.navbar-brand[b-qzhgki77ql] {
+  white-space: normal;
+  text-align: center;
+  word-break: break-all;
+}
+
+a[b-qzhgki77ql] {
+  color: var(--primary-teal);
+}
+
+.border-top[b-qzhgki77ql] {
+  border-top: 1px solid var(--bg-beige);
+}
+.border-bottom[b-qzhgki77ql] {
+  border-bottom: 1px solid var(--bg-beige);
+}
+
+.box-shadow[b-qzhgki77ql] {
+  box-shadow: 0 .25rem .75rem rgba(229, 225, 218, 0.45);
+}

@@ -1,0 +1,180 @@
+﻿@{
+    ViewData["Title"] = "Home";
+}
+
+<!-- Hero Section -->
+<section class="hero-section">
+    <div class="hero-overlay"></div>
+    <div class="container hero-content">
+        <h1 class="display-4 fw-bold mb-3 hero-title">Train Ticket Booking</h1>
+        <p class="lead mb-4 hero-title"><i class="fa-solid fa-certificate"></i> Authorised Partner</p>
+    </div>
+</section>
+
+<!-- Search Form Section (Overlapping Hero) -->
+<div class="container search-container">
+    <div class="search-box shadow-lg rounded-4 p-4">
+        <form id="trainSearchForm" asp-controller="Home" asp-action="Search" method="post">
+            <div class="row g-3 align-items-center">
+                <!-- From Station -->
+                <div class="col-md-3 border-end">
+                    <label class="form-label text-muted small mb-1">From</label>
+                    <div class="d-flex align-items-center">
+                        <i class="fa-solid fa-train text-teal fs-4 me-2"></i>
+                        <div class="flex-grow-1 position-relative">
+                            <input type="text" name="from" class="form-control border-0 shadow-none fw-bold fs-5 p-0 station-input" id="fromStation" placeholder="Enter Source" autocomplete="off" required>
+                            <div class="autocomplete-list" id="fromList"></div>
+                        </div>
+                    </div>
+                </div>
+                
+                <!-- Swap Button -->
+                <div class="col-md-1 text-center">
+                    <button type="button" class="btn btn-light rounded-circle shadow-sm swap-btn" id="swapBtn">
+                        <i class="fa-solid fa-arrow-right-arrow-left"></i>
+                    </button>
+                </div>
+
+                <!-- To Station -->
+                <div class="col-md-3 border-end">
+                    <label class="form-label text-muted small mb-1">To</label>
+                    <div class="d-flex align-items-center">
+                        <i class="fa-solid fa-location-dot text-teal fs-4 me-2"></i>
+                        <div class="flex-grow-1 position-relative">
+                            <input type="text" name="to" class="form-control border-0 shadow-none fw-bold fs-5 p-0 station-input" id="toStation" placeholder="Enter Destination" autocomplete="off" required>
+                            <div class="autocomplete-list" id="toList"></div>
+                        </div>
+                    </div>
+                </div>
+
+                <!-- Date (Custom Calendar) -->
+                <div class="col-md-3 border-end position-relative">
+                    <label class="form-label text-muted small mb-1">Date of Journey</label>
+                    <div class="d-flex align-items-center">
+                        <i class="fa-regular fa-calendar-days text-teal fs-4 me-2"></i>
+                        <input type="text" class="form-control border-0 shadow-none fw-bold fs-5 p-0 bg-transparent" id="journeyDate" placeholder="Select Date" readonly required>
+                        <input type="hidden" name="date" id="hiddenDate" required>
+                    </div>
+
+                    <!-- Custom Date Picker Popup -->
+                    <div class="custom-calendar shadow-lg" id="calendarPopup">
+                        <div class="calendar-banner"><i class="fa-regular fa-star"></i> New Year Bookings Open!</div>
+                        <div class="calendar-header d-flex justify-content-between align-items-center px-3 pt-3 pb-2">
+                            <button type="button" class="btn btn-sm btn-light rounded-circle" id="prevMonth"><i class="fa-solid fa-arrow-left"></i></button>
+                            <div class="text-center">
+                                <h6 class="mb-0 fw-bold" id="monthYearDisplay">November 2026</h6>
+                                <small class="text-primary" style="font-size: 0.7rem;">3 holidays</small>
+                            </div>
+                            <button type="button" class="btn btn-sm btn-light rounded-circle" id="nextMonth"><i class="fa-solid fa-arrow-right"></i></button>
+                        </div>
+                        <div class="calendar-days-header px-3 pb-2">
+                            <span>Mon</span><span>Tue</span><span>Wed</span><span>Thu</span><span>Fri</span><span>Sat</span><span>Sun</span>
+                        </div>
+                        <div class="calendar-grid px-3 pb-3" id="calendarGrid"></div>
+                    </div>
+                </div>
+
+                <!-- Search Button -->
+                <div class="col-md-2 text-end">
+                    <button type="submit" class="btn btn-teal w-100 py-3 rounded-pill fw-bold fs-5">
+                        <i class="fa-solid fa-magnifying-glass me-2"></i> Search
+                    </button>
+                </div>
+            </div>
+            <div id="formFeedback" class="mt-2 text-danger small"></div>
+        </form>
+    </div>
+</div>
+
+<!-- Offers Section -->
+<section class="container offers-section mt-5">
+    <h3 class="fw-bold mb-4">Exciting offers and discounts</h3>
+    <div class="row g-4">
+        <div class="col-md-3">
+            <div class="card offer-card border-0 h-100 p-3">
+                <span class="badge offer-badge w-auto align-self-start mb-2">Additional offers</span>
+                <h5 class="fw-bold text-dark">Get Rs 500 off on train tickets</h5>
+                <p class="text-muted small">Valid till 04 Jan</p>
+                <div class="mt-auto d-flex justify-content-between align-items-end">
+                    <span class="code-badge"><i class="fa-solid fa-tag"></i> NEWYEAR</span>
+                    <i class="fa-solid fa-piggy-bank fs-1 text-teal opacity-50"></i>
+                </div>
+            </div>
+        </div>
+        <div class="col-md-3">
+            <div class="card offer-card border-0 h-100 p-3">
+                <span class="badge offer-badge w-auto align-self-start mb-2">Additional offers</span>
+                <h5 class="fw-bold text-dark">Get 350 off on train tickets to Sunburn</h5>
+                <p class="text-muted small">Valid till 21 Dec</p>
+                <div class="mt-auto d-flex justify-content-between align-items-end">
+                    <span class="code-badge"><i class="fa-solid fa-tag"></i> SUNBURN26</span>
+                    <i class="fa-solid fa-music fs-1 text-teal opacity-50"></i>
+                </div>
+            </div>
+        </div>
+        <div class="col-md-3">
+            <div class="card offer-card border-0 h-100 p-3">
+                <span class="badge offer-badge w-auto align-self-start mb-2">Additional offers</span>
+                <h5 class="fw-bold text-dark">Get up to Rs 501 off on train tickets</h5>
+                <p class="text-muted small">Valid till 15 Nov</p>
+                <div class="mt-auto d-flex justify-content-between align-items-end">
+                    <span class="code-badge"><i class="fa-solid fa-tag"></i> DIWALIRAIL</span>
+                    <i class="fa-solid fa-fire fs-1 text-teal opacity-50"></i>
+                </div>
+            </div>
+        </div>
+        <div class="col-md-3">
+            <div class="card offer-card border-0 h-100 p-3">
+                <span class="badge offer-badge w-auto align-self-start mb-2">Additional offers</span>
+                <h5 class="fw-bold text-dark">Get Rs 350 off on train tickets</h5>
+                <p class="text-muted small">Valid till 22 Nov</p>
+                <div class="mt-auto d-flex justify-content-between align-items-end">
+                    <span class="code-badge"><i class="fa-solid fa-tag"></i> CHHATH</span>
+                    <i class="fa-solid fa-sun fs-1 text-teal opacity-50"></i>
+                </div>
+            </div>
+        </div>
+    </div>
+</section>
+
+<!-- Quick Links Section -->
+<section class="container quick-links-section mt-5 mb-5">
+    <div class="row g-3 text-center">
+        <div class="col-md-2 col-4">
+            <div class="quick-link-card p-3 h-100">
+                <i class="fa-solid fa-receipt fs-2 text-teal mb-2"></i>
+                <p class="mb-0 fw-semibold small">Check PNR Status</p>
+            </div>
+        </div>
+        <div class="col-md-2 col-4">
+            <div class="quick-link-card p-3 h-100">
+                <i class="fa-solid fa-map-location-dot fs-2 text-teal mb-2"></i>
+                <p class="mb-0 fw-semibold small">Live Train Status</p>
+            </div>
+        </div>
+        <div class="col-md-2 col-4">
+            <div class="quick-link-card p-3 h-100">
+                <i class="fa-solid fa-utensils fs-2 text-teal mb-2"></i>
+                <p class="mb-0 fw-semibold small">Order Food</p>
+            </div>
+        </div>
+        <div class="col-md-2 col-4">
+            <div class="quick-link-card p-3 h-100">
+                <i class="fa-solid fa-headset fs-2 text-teal mb-2"></i>
+                <p class="mb-0 fw-semibold small">Rail Madad</p>
+            </div>
+        </div>
+        <div class="col-md-2 col-4">
+            <div class="quick-link-card p-3 h-100">
+                <i class="fa-solid fa-id-card fs-2 text-teal mb-2"></i>
+                <p class="mb-0 fw-semibold small">Link Aadhaar</p>
+            </div>
+        </div>
+        <div class="col-md-2 col-4">
+            <div class="quick-link-card p-3 h-100">
+                <i class="fa-regular fa-calendar-check fs-2 text-teal mb-2"></i>
+                <p class="mb-0 fw-semibold small">Train Schedule</p>
+            </div>
+        </div>
+    </div>
+</section>
