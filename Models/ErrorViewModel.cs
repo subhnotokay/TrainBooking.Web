@@ -1,4 +1,4 @@
-namespace TrainBooking.Web.Models{
+namespace BusBooking.Web.Models{
 
 public class ErrorViewModel
 {

@@ -1,4 +1,4 @@
-namespace TrainBooking.Web.Models
+namespace BusBooking.Web.Models
 {
     public class Train
     {
@@ -6,5 +6,8 @@ namespace TrainBooking.Web.Models
         public string TrainNumber { get; set; } = string.Empty;
         public string TrainName { get; set; } = string.Empty;
         public int TotalSeats { get; set; }
+        public bool IsActive { get; set; } = true;
+
+        public ICollection<Schedule> Schedules { get; set; } = new List<Schedule>();
     }
 }

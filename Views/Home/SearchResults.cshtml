@@ -24,29 +24,48 @@
             <div class="card shadow-sm border-0 p-4 mt-3" style="border-radius: 12px;">
                 <div class="d-flex justify-content-between align-items-center flex-wrap">
                     <div class="mb-3 mb-md-0" style="min-width: 200px;">
-                        <h5 class="fw-bold text-teal mb-1">@schedule.Train.TrainName</h5>
-                        <p class="text-muted mb-0 small"><i class="fa-solid fa-hashtag"></i> @schedule.Train.TrainNumber</p>
+                        <h5 class="fw-bold text-teal mb-1">@schedule.Train?.TrainName</h5>
+                        <p class="text-muted mb-0 small"><i class="fa-solid fa-hashtag"></i> @schedule.Train?.TrainNumber</p>
                         <p class="text-muted mb-0 small mt-1">Runs: @schedule.RunningDays</p>
                     </div>
                     
                     <div class="text-center mb-3 mb-md-0">
                         <h4 class="mb-1">@schedule.DepartureTime.ToString(@"hh\:mm")</h4>
-                        <p class="text-muted small mb-0 fw-bold">@schedule.SourceStation.StationCode</p>
+                        <p class="text-muted small mb-0 fw-bold">@schedule.SourceStation?.StationCode</p>
                     </div>
                     
                     <div class="text-muted text-center mb-3 mb-md-0">
                         <span class="small">---------</span>
-                        <p class="small mb-0 mt-1"><i class="fa-solid fa-clock"></i> @((schedule.ArrivalTime - schedule.DepartureTime).ToString(@"hh\:mm")) hrs</p>
+                        @{
+                            var duration = schedule.ArrivalTime - schedule.DepartureTime;
+                            if (duration < TimeSpan.Zero)
+                            {
+                                duration = duration.Add(TimeSpan.FromDays(1));
+                            }
+                        }
+                        <p class="small mb-0 mt-1"><i class="fa-solid fa-clock"></i> @duration.ToString(@"hh\:mm") hrs</p>
                     </div>
                     
                     <div class="text-center mb-3 mb-md-0">
                         <h4 class="mb-1">@schedule.ArrivalTime.ToString(@"hh\:mm")</h4>
-                        <p class="text-muted small mb-0 fw-bold">@schedule.DestinationStation.StationCode</p>
+                        <p class="text-muted small mb-0 fw-bold">@schedule.DestinationStation?.StationCode</p>
                     </div>
                     
                     <div class="text-end">
                         <h4 class="fw-bold mb-2">₹@schedule.BaseFare</h4>
-                        <button class="btn btn-teal px-4 rounded-pill">Book Now</button>
+                        @if (User.Identity?.IsAuthenticated == true)
+                        {
+                            <form asp-controller="Queue" asp-action="Join" method="post">
+                                @Html.AntiForgeryToken()
+                                <input type="hidden" name="scheduleId" value="@schedule.ScheduleId" />
+                                <input type="hidden" name="journeyDate" value="@Model.Date.ToString("yyyy-MM-dd")" />
+                                <button type="submit" class="btn btn-teal px-4 rounded-pill">Join queue</button>
+                            </form>
+                        }
+                        else
+                        {
+                            <a asp-controller="Account" asp-action="Login" asp-route-returnUrl="/" class="btn btn-teal px-4 rounded-pill">Sign in to join queue</a>
+                        }
                     </div>
                 </div>
             </div>

@@ -1,4 +1,4 @@
-namespace TrainBooking.Web.Models
+namespace BusBooking.Web.Models
 {
     public class Schedule
     {
@@ -15,6 +15,9 @@ namespace TrainBooking.Web.Models
         public TimeSpan DepartureTime { get; set; }
         public TimeSpan ArrivalTime { get; set; }
         public decimal BaseFare { get; set; }
-        public string RunningDays { get; set; } = string.Empty;
+        public string RunningDays { get; set; } = "Daily";
+        public bool IsActive { get; set; } = true;
+
+        public ICollection<QueueEntry> QueueEntries { get; set; } = new List<QueueEntry>();
     }
 }

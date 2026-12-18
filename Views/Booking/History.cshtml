@@ -1,0 +1,62 @@
+@model IReadOnlyList<BusBooking.Web.Models.Booking>
+@{
+    ViewData["Title"] = "My bookings";
+}
+
+<div class="container py-5">
+    <h1 class="fw-bold mb-4">My bookings</h1>
+    @if (TempData["PaymentError"] is string paymentError)
+    {
+        <div class="alert alert-danger">@paymentError</div>
+    }
+    @if (TempData["PaymentMessage"] is string paymentMessage)
+    {
+        <div class="alert alert-info">@paymentMessage</div>
+    }
+    @if (Model.Count == 0)
+    {
+        <div class="alert alert-light">You don't have any bookings yet.</div>
+    }
+    @foreach (var booking in Model)
+    {
+        <article class="card border-0 shadow-sm p-4 mb-3">
+            <div class="d-flex flex-wrap justify-content-between gap-3">
+                <div>
+                    <h2 class="h5 fw-bold">@booking.QueueEntry?.Schedule?.Train?.TrainName</h2>
+                    <p class="mb-1"><strong>PNR:</strong> @booking.Pnr</p>
+                    <p class="mb-1"><strong>Passenger:</strong> @booking.Passenger?.FullName</p>
+                    <p class="mb-1"><strong>Journey:</strong> @booking.QueueEntry?.JourneyDate.ToString("dd MMM yyyy")</p>
+                    <p class="mb-0"><strong>Booking / payment:</strong> @booking.Status / @booking.PaymentStatus</p>
+                </div>
+                <div class="text-end">
+                    <p class="h5">₹@booking.Fare.ToString("0.00")</p>
+                    @if (booking.Status == BusBooking.Web.Models.BookingStatuses.Confirmed && booking.PaymentStatus != "Paid")
+                    {
+                        <form asp-action="Pay" method="post" class="d-grid gap-2">
+                            @Html.AntiForgeryToken()
+                            <input type="hidden" name="BookingId" value="@booking.BookingId" />
+                            <select class="form-select" name="Method" required>
+                                <option value="">Choose demo payment method</option>
+                                <option>UPI</option><option>Debit/Credit Card</option><option>Net Banking</option>
+                            </select>
+                            <select class="form-select" name="Succeed">
+                                <option value="true">Simulate success</option>
+                                <option value="false">Simulate failure</option>
+                            </select>
+                            <button type="submit" class="btn btn-teal">Pay (demo)</button>
+                        </form>
+                    }
+                    @if (booking.Status == BusBooking.Web.Models.BookingStatuses.Confirmed &&
+                         booking.QueueEntry?.JourneyDate > DateTime.UtcNow.Date)
+                    {
+                        <form asp-action="Cancel" method="post" class="mt-2">
+                            @Html.AntiForgeryToken()
+                            <input type="hidden" name="id" value="@booking.BookingId" />
+                            <button type="submit" class="btn btn-outline-danger">Cancel booking</button>
+                        </form>
+                    }
+                </div>
+            </div>
+        </article>
+    }
+</div>

@@ -1,0 +1,218 @@
+@model BusBooking.Web.ViewModels.AdminDashboardViewModel
+@{
+    ViewData["Title"] = "Administration";
+}
+
+<div class="container py-5">
+    <h1 class="fw-bold mb-4">Administration dashboard</h1>
+    @if (TempData["AdminError"] is string adminError)
+    {
+        <div class="alert alert-danger">@adminError</div>
+    }
+    @if (TempData["AdminMessage"] is string adminMessage)
+    {
+        <div class="alert alert-success">@adminMessage</div>
+    }
+
+    <section class="card border-0 shadow-sm p-4 mb-4">
+        <h2 class="h4">Run FIFO allocation</h2>
+        <form asp-action="Allocate" method="post" class="row g-2 align-items-end">
+            @Html.AntiForgeryToken()
+            <div class="col-md-5">
+                <label class="form-label" for="scheduleId">Schedule</label>
+                <select class="form-select" name="scheduleId" id="scheduleId" required>
+                    <option value="">Select a schedule</option>
+                    @foreach (var schedule in Model.Schedules.Where(item => item.IsActive))
+                    {
+                        <option value="@schedule.ScheduleId">@schedule.Train?.TrainNumber — @schedule.SourceStation?.StationCode to @schedule.DestinationStation?.StationCode</option>
+                    }
+                </select>
+            </div>
+            <div class="col-md-4">
+                <label class="form-label" for="journeyDate">Journey date</label>
+                <input class="form-control" type="date" name="journeyDate" id="journeyDate" min="@DateTime.Today.ToString("yyyy-MM-dd")" required />
+            </div>
+            <div class="col-md-3"><button class="btn btn-teal w-100" type="submit">Allocate seats</button></div>
+        </form>
+        <p class="text-muted small mt-2 mb-0">Allocation runs in a serializable database transaction; queue order is JoinedAt then QueueEntryId.</p>
+    </section>
+
+    <div class="row g-4">
+        <div class="col-lg-6">
+            <section class="card border-0 shadow-sm p-4 h-100">
+                <h2 class="h4">Add station</h2>
+                <form asp-action="CreateStation" method="post" class="row g-2">
+                    @Html.AntiForgeryToken()
+                    <div class="col-sm-3"><input class="form-control" name="StationCode" placeholder="Code" maxlength="10" required /></div>
+                    <div class="col-sm-4"><input class="form-control" name="StationName" placeholder="Station name" maxlength="120" required /></div>
+                    <div class="col-sm-3"><input class="form-control" name="City" placeholder="City" maxlength="100" /></div>
+                    <div class="col-sm-2"><button class="btn btn-teal w-100" type="submit">Add</button></div>
+                </form>
+                <div class="table-responsive mt-3">
+                    <table class="table table-sm align-middle">
+                        <thead><tr><th>Code</th><th>Name / city</th><th>Actions</th></tr></thead>
+                        <tbody>
+                        @foreach (var station in Model.Stations)
+                        {
+                            <tr>
+                                <td colspan="2">
+                                    <form asp-action="EditStation" method="post" class="d-flex gap-1">
+                                        @Html.AntiForgeryToken()
+                                        <input type="hidden" name="StationId" value="@station.StationId" />
+                                        <input class="form-control form-control-sm" name="StationCode" value="@station.StationCode" required />
+                                        <input class="form-control form-control-sm" name="StationName" value="@station.StationName" required />
+                                        <input class="form-control form-control-sm" name="City" value="@station.City" />
+                                        <button class="btn btn-sm btn-outline-primary" type="submit">Save</button>
+                                    </form>
+                                </td>
+                                <td>
+                                    <form asp-action="DeleteStation" method="post">
+                                        @Html.AntiForgeryToken()
+                                        <input type="hidden" name="id" value="@station.StationId" />
+                                        <button class="btn btn-sm btn-outline-danger" type="submit">Delete</button>
+                                    </form>
+                                </td>
+                            </tr>
+                        }
+                        </tbody>
+                    </table>
+                </div>
+            </section>
+        </div>
+        <div class="col-lg-6">
+            <section class="card border-0 shadow-sm p-4 h-100">
+                <h2 class="h4">Add train</h2>
+                <form asp-action="CreateTrain" method="post" class="row g-2">
+                    @Html.AntiForgeryToken()
+                    <div class="col-sm-3"><input class="form-control" name="TrainNumber" placeholder="Train number" maxlength="20" required /></div>
+                    <div class="col-sm-5"><input class="form-control" name="TrainName" placeholder="Train name" maxlength="120" required /></div>
+                    <div class="col-sm-2"><input class="form-control" name="TotalSeats" type="number" min="1" placeholder="Seats" required /></div>
+                    <div class="col-sm-2"><button class="btn btn-teal w-100" type="submit">Add</button></div>
+                </form>
+                <div class="table-responsive mt-3">
+                    <table class="table table-sm align-middle">
+                        <thead><tr><th>Train</th><th>Capacity</th><th>Actions</th></tr></thead>
+                        <tbody>
+                        @foreach (var train in Model.Trains)
+                        {
+                            <tr>
+                                <td colspan="2">
+                                    <form asp-action="EditTrain" method="post" class="d-flex gap-1">
+                                        @Html.AntiForgeryToken()
+                                        <input type="hidden" name="TrainId" value="@train.TrainId" />
+                                        <input class="form-control form-control-sm" name="TrainNumber" value="@train.TrainNumber" required />
+                                        <input class="form-control form-control-sm" name="TrainName" value="@train.TrainName" required />
+                                        <input class="form-control form-control-sm" name="TotalSeats" type="number" min="1" value="@train.TotalSeats" required />
+                                        <input class="form-check-input mt-2" type="checkbox" name="IsActive" value="true" checked="@train.IsActive" />
+                                        <input type="hidden" name="IsActive" value="false" />
+                                        <button class="btn btn-sm btn-outline-primary" type="submit">Save</button>
+                                    </form>
+                                </td>
+                                <td>
+                                    <form asp-action="DeleteTrain" method="post">
+                                        @Html.AntiForgeryToken()
+                                        <input type="hidden" name="id" value="@train.TrainId" />
+                                        <button class="btn btn-sm btn-outline-danger" type="submit">Delete</button>
+                                    </form>
+                                </td>
+                            </tr>
+                        }
+                        </tbody>
+                    </table>
+                </div>
+            </section>
+        </div>
+    </div>
+
+    <section class="card border-0 shadow-sm p-4 mt-4">
+        <h2 class="h4">Add schedule</h2>
+        <form asp-action="CreateSchedule" method="post" class="row g-2 align-items-end">
+            @Html.AntiForgeryToken()
+            <div class="col-md-2"><label class="form-label">Train</label><select class="form-select" name="TrainId" required><option value="">Train</option>@foreach (var train in Model.Trains.Where(item => item.IsActive)){<option value="@train.TrainId">@train.TrainNumber</option>}</select></div>
+            <div class="col-md-2"><label class="form-label">From</label><select class="form-select" name="SourceStationId" required><option value="">Station</option>@foreach (var station in Model.Stations){<option value="@station.StationId">@station.StationCode</option>}</select></div>
+            <div class="col-md-2"><label class="form-label">To</label><select class="form-select" name="DestinationStationId" required><option value="">Station</option>@foreach (var station in Model.Stations){<option value="@station.StationId">@station.StationCode</option>}</select></div>
+            <div class="col-md-1"><label class="form-label">Departs</label><input class="form-control" name="DepartureTime" type="time" required /></div>
+            <div class="col-md-1"><label class="form-label">Arrives</label><input class="form-control" name="ArrivalTime" type="time" required /></div>
+            <div class="col-md-1"><label class="form-label">Fare</label><input class="form-control" name="BaseFare" type="number" min="0" step="0.01" required /></div>
+            <div class="col-md-2"><label class="form-label">Runs (Daily or Mon,Tue)</label><input class="form-control" name="RunningDays" value="Daily" required /></div>
+            <div class="col-md-1"><button class="btn btn-teal w-100" type="submit">Add</button></div>
+        </form>
+        <div class="table-responsive mt-3">
+            <table class="table table-sm align-middle">
+                <thead><tr><th>Train / route</th><th>Times</th><th>Fare / days</th><th>Actions</th></tr></thead>
+                <tbody>
+                @foreach (var schedule in Model.Schedules)
+                {
+                    <tr>
+                        <td colspan="3">
+                            <form asp-action="EditSchedule" method="post" class="d-flex flex-wrap gap-1">
+                                @Html.AntiForgeryToken()
+                                <input type="hidden" name="ScheduleId" value="@schedule.ScheduleId" />
+                                <select class="form-select form-select-sm w-auto" name="TrainId">@foreach (var train in Model.Trains){<option value="@train.TrainId" selected="@(train.TrainId == schedule.TrainId)">@train.TrainNumber</option>}</select>
+                                <select class="form-select form-select-sm w-auto" name="SourceStationId">@foreach (var station in Model.Stations){<option value="@station.StationId" selected="@(station.StationId == schedule.SourceStationId)">@station.StationCode</option>}</select>
+                                <select class="form-select form-select-sm w-auto" name="DestinationStationId">@foreach (var station in Model.Stations){<option value="@station.StationId" selected="@(station.StationId == schedule.DestinationStationId)">@station.StationCode</option>}</select>
+                                <input class="form-control form-control-sm w-auto" name="DepartureTime" type="time" value="@schedule.DepartureTime.ToString(@"hh\:mm")" />
+                                <input class="form-control form-control-sm w-auto" name="ArrivalTime" type="time" value="@schedule.ArrivalTime.ToString(@"hh\:mm")" />
+                                <input class="form-control form-control-sm w-auto" name="BaseFare" type="number" min="0" step="0.01" value="@schedule.BaseFare" />
+                                <input class="form-control form-control-sm w-auto" name="RunningDays" value="@schedule.RunningDays" />
+                                <input class="form-check-input mt-2" type="checkbox" name="IsActive" value="true" checked="@schedule.IsActive" />
+                                <input type="hidden" name="IsActive" value="false" />
+                                <button class="btn btn-sm btn-outline-primary" type="submit">Save</button>
+                            </form>
+                        </td>
+                        <td><form asp-action="DeleteSchedule" method="post">@Html.AntiForgeryToken()<input type="hidden" name="id" value="@schedule.ScheduleId" /><button class="btn btn-sm btn-outline-danger">Delete</button></form></td>
+                    </tr>
+                }
+                </tbody>
+            </table>
+        </div>
+    </section>
+
+    <section class="card border-0 shadow-sm p-4 mt-4">
+        <h2 class="h4">Users</h2>
+        <div class="table-responsive"><table class="table table-sm">
+            <thead><tr><th>Name</th><th>Email</th><th>Role</th><th>Active</th><th>Action</th></tr></thead>
+            <tbody>@foreach (var user in Model.Users){<tr><td>@user.FullName</td><td>@user.Email</td><td>@user.Role</td><td>@user.IsActive</td><td>@if (user.Role != BusBooking.Web.Models.UserRoles.Administrator){<form asp-action="SetUserActive" method="post">@Html.AntiForgeryToken()<input type="hidden" name="id" value="@user.UserId" /><input type="hidden" name="isActive" value="@(!user.IsActive)" /><button class="btn btn-sm btn-outline-secondary">@(user.IsActive ? "Disable" : "Enable")</button></form>}</td></tr>}</tbody>
+        </table></div>
+    </section>
+
+    <section class="card border-0 shadow-sm p-4 mt-4">
+        <h2 class="h4">Queue entries</h2>
+        <div class="table-responsive"><table class="table table-sm">
+            <thead><tr><th>Token</th><th>User</th><th>Train</th><th>Journey date</th><th>Joined</th><th>Status</th></tr></thead>
+            <tbody>@foreach (var entry in Model.QueueEntries){<tr><td>@entry.Token</td><td>@entry.User?.Email</td><td>@entry.Schedule?.Train?.TrainNumber</td><td>@entry.JourneyDate.ToString("yyyy-MM-dd")</td><td>@entry.JoinedAt.ToString("u")</td><td>@entry.Status</td></tr>}</tbody>
+        </table></div>
+    </section>
+
+    <section class="card border-0 shadow-sm p-4 mt-4">
+        <h2 class="h4">Allocation rounds</h2>
+        <div class="table-responsive"><table class="table table-sm">
+            <thead><tr><th>Round</th><th>Train</th><th>Journey date</th><th>Allocated</th><th>Started</th></tr></thead>
+            <tbody>@foreach (var round in Model.AllocationRounds){<tr><td>@round.AllocationRoundId</td><td>@round.Schedule?.Train?.TrainNumber</td><td>@round.JourneyDate.ToString("yyyy-MM-dd")</td><td>@round.AllocatedCount</td><td>@round.StartedAt.ToString("u")</td></tr>}</tbody>
+        </table></div>
+    </section>
+
+    <section class="card border-0 shadow-sm p-4 mt-4">
+        <h2 class="h4">Bookings</h2>
+        <div class="table-responsive"><table class="table table-sm">
+            <thead><tr><th>PNR</th><th>User</th><th>Passenger</th><th>Train</th><th>Fare</th><th>Status / payment</th></tr></thead>
+            <tbody>@foreach (var booking in Model.Bookings){<tr><td>@booking.Pnr</td><td>@booking.User?.Email</td><td>@booking.Passenger?.FullName</td><td>@booking.QueueEntry?.Schedule?.Train?.TrainNumber</td><td>₹@booking.Fare</td><td>@booking.Status / @booking.PaymentStatus</td></tr>}</tbody>
+        </table></div>
+    </section>
+
+    <section class="card border-0 shadow-sm p-4 mt-4">
+        <h2 class="h4">Suspicious activity</h2>
+        <div class="table-responsive"><table class="table table-sm">
+            <thead><tr><th>Detected</th><th>User</th><th>Rule</th><th>Description</th><th>Review status</th><th>Actions</th></tr></thead>
+            <tbody>@foreach (var activity in Model.SuspiciousActivities){<tr><td>@activity.DetectedAt.ToString("u")</td><td>@activity.User?.Email</td><td>@activity.RuleId</td><td>@activity.Description</td><td>@activity.ReviewStatus</td><td>@if (activity.ReviewStatus == "Open"){<form asp-action="ReviewSuspiciousActivity" method="post" class="d-flex gap-1">@Html.AntiForgeryToken()<input type="hidden" name="id" value="@activity.SuspiciousActivityId" /><button class="btn btn-sm btn-outline-primary" name="reviewStatus" value="Reviewed">Review</button><button class="btn btn-sm btn-outline-secondary" name="reviewStatus" value="Dismissed">Dismiss</button></form>}</td></tr>}</tbody>
+        </table></div>
+    </section>
+
+    <section class="card border-0 shadow-sm p-4 mt-4">
+        <h2 class="h4">Activity log</h2>
+        <div class="table-responsive"><table class="table table-sm">
+            <thead><tr><th>Time</th><th>Actor</th><th>Action</th><th>Details</th></tr></thead>
+            <tbody>@foreach (var log in Model.ActivityLogs){<tr><td>@log.CreatedAt.ToString("u")</td><td>@log.ActorEmail</td><td>@log.Action</td><td>@log.Details</td></tr>}</tbody>
+        </table></div>
+    </section>
+</div>

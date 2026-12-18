@@ -1,0 +1,121 @@
+@model BusBooking.Web.ViewModels.QueueStatusViewModel
+@{
+    ViewData["Title"] = "Queue status";
+    var entry = Model.Entry;
+    var passenger = entry.Passenger;
+    var booking = entry.Booking;
+}
+
+<div class="container py-5" style="max-width: 900px;">
+    <h1 class="fw-bold mb-4">Your queue status</h1>
+    @if (TempData["QueueError"] is string queueError)
+    {
+        <div class="alert alert-danger">@queueError</div>
+    }
+    @if (TempData["QueueMessage"] is string queueMessage)
+    {
+        <div class="alert alert-success">@queueMessage</div>
+    }
+    <section class="card border-0 shadow-sm p-4 mb-4">
+        <div class="d-flex flex-wrap justify-content-between gap-3">
+            <div>
+                <h2 class="h5 fw-bold">@entry.Schedule?.Train?.TrainName (@entry.Schedule?.Train?.TrainNumber)</h2>
+                <p class="mb-1">@entry.Schedule?.SourceStation?.StationName → @entry.Schedule?.DestinationStation?.StationName</p>
+                <p class="text-muted mb-0">Journey date: @entry.JourneyDate.ToString("dd MMM yyyy")</p>
+            </div>
+            <div>
+                <p class="mb-1"><strong>Token:</strong> @entry.Token</p>
+                <p class="mb-0"><strong>Status:</strong> @entry.Status</p>
+            </div>
+        </div>
+        @if (entry.Status == BusBooking.Web.Models.QueueStatuses.Waiting)
+        {
+            <p class="mt-3 mb-0"><strong>Live position:</strong> @(Model.Position?.ToString() ?? "—")</p>
+            <a asp-action="Status" asp-route-id="@entry.QueueEntryId" class="btn btn-sm btn-outline-primary mt-2">Refresh position</a>
+        }
+        @if (entry.SeatAllocation is { IsActive: true } allocation)
+        {
+            <p class="mt-3 mb-0"><strong>Allocated seat:</strong> @allocation.SeatNumber</p>
+        }
+    </section>
+
+    @if (entry.Status == BusBooking.Web.Models.QueueStatuses.Allocated && passenger is null)
+    {
+        <section class="card border-0 shadow-sm p-4">
+            <h2 class="h5 fw-bold">Passenger details</h2>
+            <form asp-action="AddPassenger" method="post">
+                @Html.AntiForgeryToken()
+                <input type="hidden" name="QueueEntryId" value="@entry.QueueEntryId" />
+                <div class="row g-3">
+                    <div class="col-md-6">
+                        <label class="form-label" for="FullName">Full name</label>
+                        <input class="form-control" id="FullName" name="FullName" required maxlength="100" />
+                    </div>
+                    <div class="col-md-3">
+                        <label class="form-label" for="Age">Age</label>
+                        <input class="form-control" id="Age" name="Age" type="number" min="1" max="120" required />
+                    </div>
+                    <div class="col-md-3">
+                        <label class="form-label" for="Gender">Gender</label>
+                        <select class="form-select" id="Gender" name="Gender" required>
+                            <option value="">Select</option>
+                            <option>Female</option><option>Male</option><option>Other</option>
+                        </select>
+                    </div>
+                    <div class="col-md-6">
+                        <label class="form-label" for="IdentityDocumentLastFour">ID document last four digits (optional)</label>
+                        <input class="form-control" id="IdentityDocumentLastFour" name="IdentityDocumentLastFour" inputmode="numeric" pattern="[0-9]{4}" maxlength="4" />
+                    </div>
+                </div>
+                <button type="submit" class="btn btn-teal mt-3">Save passenger details</button>
+            </form>
+        </section>
+    }
+
+    @if (passenger is not null && passenger.VerificationStatus != BusBooking.Web.Models.VerificationStatuses.Verified)
+    {
+        <section class="card border-0 shadow-sm p-4">
+            <h2 class="h5 fw-bold">Verify passenger</h2>
+            <p>Demo OTP verification is stored securely as a hash and expires after 10 minutes.</p>
+            @if (Model.DemoVerificationCode is not null)
+            {
+                <div class="alert alert-info">Demo OTP: <strong>@Model.DemoVerificationCode</strong></div>
+            }
+            <form asp-action="IssueVerificationCode" method="post" class="mb-3">
+                @Html.AntiForgeryToken()
+                <input type="hidden" name="queueEntryId" value="@entry.QueueEntryId" />
+                <input type="hidden" name="passengerId" value="@passenger.PassengerId" />
+                <button type="submit" class="btn btn-outline-primary">Generate demo OTP</button>
+            </form>
+            <form asp-action="VerifyPassenger" method="post" class="d-flex gap-2">
+                @Html.AntiForgeryToken()
+                <input type="hidden" name="queueEntryId" value="@entry.QueueEntryId" />
+                <input type="hidden" name="PassengerId" value="@passenger.PassengerId" />
+                <input class="form-control" name="Code" inputmode="numeric" pattern="[0-9]{6}" maxlength="6" placeholder="6-digit code" required />
+                <button type="submit" class="btn btn-teal">Verify</button>
+            </form>
+        </section>
+    }
+
+    @if (passenger?.VerificationStatus == BusBooking.Web.Models.VerificationStatuses.Verified && booking is null)
+    {
+        <form asp-action="ConfirmBooking" method="post" class="card border-0 shadow-sm p-4">
+            @Html.AntiForgeryToken()
+            <input type="hidden" name="queueEntryId" value="@entry.QueueEntryId" />
+            <h2 class="h5 fw-bold">Passenger verified</h2>
+            <p class="mb-3">Confirm the allocated seat and create your booking.</p>
+            <button type="submit" class="btn btn-teal">Confirm booking</button>
+        </form>
+    }
+
+    @if (booking is not null)
+    {
+        <section class="card border-0 shadow-sm p-4">
+            <h2 class="h5 fw-bold">Booking confirmed</h2>
+            <p><strong>PNR:</strong> @booking.Pnr</p>
+            <p><strong>Fare:</strong> ₹@booking.Fare.ToString("0.00")</p>
+            <p><strong>Payment:</strong> @booking.PaymentStatus</p>
+            <a asp-controller="Booking" asp-action="History" class="btn btn-teal align-self-start">Go to booking history</a>
+        </section>
+    }
+</div>

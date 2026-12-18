@@ -1,4 +1,5 @@
-﻿@{
+﻿@model BusBooking.Web.ViewModels.HomeViewModel
+@{
     ViewData["Title"] = "Home";
 }
 
@@ -15,6 +16,12 @@
 <div class="container search-container">
     <div class="search-box shadow-lg rounded-4 p-4">
         <form id="trainSearchForm" asp-controller="Home" asp-action="Search" method="post">
+            <datalist id="availableStations">
+                @foreach (var station in Model.Stations)
+                {
+                    <option value="@station"></option>
+                }
+            </datalist>
             <div class="row g-3 align-items-center">
                 <!-- From Station -->
                 <div class="col-md-3 border-end">
@@ -22,7 +29,7 @@
                     <div class="d-flex align-items-center">
                         <i class="fa-solid fa-train text-teal fs-4 me-2"></i>
                         <div class="flex-grow-1 position-relative">
-                            <input type="text" name="from" class="form-control border-0 shadow-none fw-bold fs-5 p-0 station-input" id="fromStation" placeholder="Enter Source" autocomplete="off" required>
+                            <input type="text" name="from" list="availableStations" class="form-control border-0 shadow-none fw-bold fs-5 p-0 station-input" id="fromStation" placeholder="Enter Source" autocomplete="off" required>
                             <div class="autocomplete-list" id="fromList"></div>
                         </div>
                     </div>
@@ -41,7 +48,7 @@
                     <div class="d-flex align-items-center">
                         <i class="fa-solid fa-location-dot text-teal fs-4 me-2"></i>
                         <div class="flex-grow-1 position-relative">
-                            <input type="text" name="to" class="form-control border-0 shadow-none fw-bold fs-5 p-0 station-input" id="toStation" placeholder="Enter Destination" autocomplete="off" required>
+                            <input type="text" name="to" list="availableStations" class="form-control border-0 shadow-none fw-bold fs-5 p-0 station-input" id="toStation" placeholder="Enter Destination" autocomplete="off" required>
                             <div class="autocomplete-list" id="toList"></div>
                         </div>
                     </div>
@@ -81,7 +88,11 @@
                     </button>
                 </div>
             </div>
-            <div id="formFeedback" class="mt-2 text-danger small"></div>
+            <div id="formFeedback" class="mt-2 text-danger small">@Model.SearchError</div>
+            @if (Model.QueueError is not null)
+            {
+                <div class="mt-2 text-danger small">@Model.QueueError</div>
+            }
         </form>
     </div>
 </div>
