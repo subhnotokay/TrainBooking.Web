@@ -1,4 +1,4 @@
-namespace BusBooking.Web.Models
+namespace TrainBooking.Web.Models
 {
     public class Schedule
     {
