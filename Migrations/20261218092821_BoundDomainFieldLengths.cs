@@ -74,6 +74,10 @@ namespace BusBooking.Web.Migrations
                 oldClrType: typeof(string),
                 oldType: "nvarchar(450)");
 
+            migrationBuilder.DropIndex(
+                name: "IX_QueueEntries_UserId_ScheduleId_JourneyDate",
+                table: "QueueEntries");
+
             migrationBuilder.AlterColumn<string>(
                 name: "Status",
                 table: "QueueEntries",
@@ -82,6 +86,13 @@ namespace BusBooking.Web.Migrations
                 nullable: false,
                 oldClrType: typeof(string),
                 oldType: "nvarchar(max)");
+
+            migrationBuilder.CreateIndex(
+                name: "IX_QueueEntries_UserId_ScheduleId_JourneyDate",
+                table: "QueueEntries",
+                columns: new[] { "UserId", "ScheduleId", "JourneyDate" },
+                unique: true,
+                filter: "[Status] IN ('Waiting', 'Allocated', 'Booked')");
 
             migrationBuilder.AlterColumn<string>(
                 name: "Result",
@@ -263,6 +274,10 @@ namespace BusBooking.Web.Migrations
                 oldType: "nvarchar(32)",
                 oldMaxLength: 32);
 
+            migrationBuilder.DropIndex(
+                name: "IX_QueueEntries_UserId_ScheduleId_JourneyDate",
+                table: "QueueEntries");
+
             migrationBuilder.AlterColumn<string>(
                 name: "Status",
                 table: "QueueEntries",
@@ -271,6 +286,13 @@ namespace BusBooking.Web.Migrations
                 oldClrType: typeof(string),
                 oldType: "nvarchar(20)",
                 oldMaxLength: 20);
+
+            migrationBuilder.CreateIndex(
+                name: "IX_QueueEntries_UserId_ScheduleId_JourneyDate",
+                table: "QueueEntries",
+                columns: new[] { "UserId", "ScheduleId", "JourneyDate" },
+                unique: true,
+                filter: "[Status] IN ('Waiting', 'Allocated', 'Booked')");
 
             migrationBuilder.AlterColumn<string>(
                 name: "Result",

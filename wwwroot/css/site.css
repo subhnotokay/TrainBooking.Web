@@ -192,51 +192,6 @@ h1, h2, h3, h4, h5, h6, .brand-logo {
     color: var(--secondary-teal);
 }
 
-/* Offers Section */
-.offer-card {
-    background-color: var(--bg-beige);
-    /* Simulating a framed painting */
-    border: 1px solid rgba(200, 107, 74, 0.2);
-    box-shadow: inset 0 0 0 4px var(--bg-light), 0 8px 20px rgba(43, 29, 20, 0.08);
-    border-radius: 8px;
-    transition: all 0.3s ease;
-}
-.offer-card:hover {
-    transform: translateY(-5px);
-    box-shadow: inset 0 0 0 4px var(--bg-light), 0 12px 25px rgba(43, 29, 20, 0.15);
-}
-.offer-badge {
-    background-color: var(--secondary-teal); /* Green pigment */
-    color: var(--white);
-    font-family: 'Lora', serif;
-}
-.code-badge {
-    background-color: var(--white);
-    padding: 5px 12px;
-    font-size: 0.8rem;
-    font-weight: bold;
-    color: var(--primary-teal);
-    border: 1px dashed var(--primary-teal);
-}
-
-/* Quick Links */
-.quick-link-card {
-    background-color: var(--bg-beige);
-    border: 1px solid rgba(43, 29, 20, 0.1);
-    border-radius: 8px;
-    cursor: pointer;
-    transition: all 0.3s ease;
-}
-.quick-link-card:hover {
-    background-color: var(--bg-light);
-    border-color: var(--primary-teal);
-    transform: translateY(-3px);
-    box-shadow: 0 8px 15px rgba(200, 107, 74, 0.15);
-}
-.quick-link-card:hover i {
-    color: var(--primary-teal) !important;
-}
-
 /* Footer */
 .custom-footer {
     background-color: var(--bg-beige);
@@ -302,16 +257,6 @@ h1, h2, h3, h4, h5, h6, .brand-logo {
     overflow: hidden;
     margin-top: 8px;
     box-shadow: 0 15px 30px rgba(43, 29, 20, 0.2);
-}
-
-.calendar-banner {
-    background-color: var(--secondary-teal); /* Deep green banner */
-    color: var(--white);
-    padding: 12px 15px;
-    font-weight: 600;
-    font-size: 0.9rem;
-    font-family: 'Lora', serif;
-    text-align: center;
 }
 
 .calendar-days-header {

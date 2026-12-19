@@ -28,12 +28,6 @@
                         <li class="nav-item">
                             <a class="nav-link active" asp-controller="Home" asp-action="Index"><i class="fa-solid fa-train"></i> Trains</a>
                         </li>
-                        <li class="nav-item">
-                            <a class="nav-link" href="#"><i class="fa-solid fa-receipt"></i> PNR Status</a>
-                        </li>
-                        <li class="nav-item">
-                            <a class="nav-link" href="#"><i class="fa-regular fa-calendar-days"></i> Train Schedule</a>
-                        </li>
                     </ul>
                     <div class="d-flex align-items-center gap-3 auth-buttons">
                         @if (User.Identity?.IsAuthenticated == true)
@@ -65,40 +59,7 @@
 
     <!-- Shared Footer -->
     <footer class="custom-footer mt-5">
-        <div class="container py-5">
-            <div class="row">
-                <div class="col-md-4 mb-4">
-                    <h5 class="brand-logo"><i class="fa-solid fa-train-subway"></i> RailYatra</h5>
-                    <p class="mt-3 text-muted">Your trusted partner for seamless Indian railway reservations. Book tickets, check PNR, and manage your journeys effortlessly.</p>
-                </div>
-                <div class="col-md-2 mb-4">
-                    <h6 class="fw-bold">Quick Links</h6>
-                    <ul class="list-unstyled footer-links">
-                        <li><a href="#">PNR Status</a></li>
-                        <li><a href="#">Train Schedule</a></li>
-                        <li><a href="#">Live Train Status</a></li>
-                        <li><a href="#">My Bookings</a></li>
-                    </ul>
-                </div>
-                <div class="col-md-3 mb-4">
-                    <h6 class="fw-bold">Customer Support</h6>
-                    <ul class="list-unstyled footer-links">
-                        <li><i class="fa-solid fa-phone"></i> 1800-123-4567</li>
-                        <li><i class="fa-solid fa-envelope"></i> support@railyatra.com</li>
-                        <li><i class="fa-solid fa-location-dot"></i> New Delhi, India</li>
-                    </ul>
-                </div>
-                <div class="col-md-3 mb-4">
-                    <h6 class="fw-bold">Connect With Us</h6>
-                    <div class="social-icons mt-3">
-                        <a href="#"><i class="fa-brands fa-facebook"></i></a>
-                        <a href="#"><i class="fa-brands fa-twitter"></i></a>
-                        <a href="#"><i class="fa-brands fa-instagram"></i></a>
-                        <a href="#"><i class="fa-brands fa-youtube"></i></a>
-                    </div>
-                </div>
-            </div>
-            <hr>
+        <div class="container py-3">
             <div class="text-center text-muted">
                 &copy; 2026 RailYatra. All Rights Reserved.
             </div>

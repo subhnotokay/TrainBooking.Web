@@ -13,7 +13,7 @@ using System.Reflection;
 [assembly: System.Reflection.AssemblyCompanyAttribute("BusBooking.Web")]
 [assembly: System.Reflection.AssemblyConfigurationAttribute("Debug")]
 [assembly: System.Reflection.AssemblyFileVersionAttribute("1.0.0.0")]
-[assembly: System.Reflection.AssemblyInformationalVersionAttribute("1.0.0+db4478a1fc2e77689ff08e0c15de78abca337df7")]
+[assembly: System.Reflection.AssemblyInformationalVersionAttribute("1.0.0+2a518aebc9e65293fe608e68d35220da412e4e23")]
 [assembly: System.Reflection.AssemblyProductAttribute("BusBooking.Web")]
 [assembly: System.Reflection.AssemblyTitleAttribute("BusBooking.Web")]
 [assembly: System.Reflection.AssemblyVersionAttribute("1.0.0.0")]
